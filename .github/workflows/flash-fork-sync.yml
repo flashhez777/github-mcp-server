@@ -24,7 +24,7 @@ jobs:
     steps:
       - name: Sync fork using GitHub's merge-upstream API
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.FLASH_FORK_SYNC_TOKEN || github.token }}
           GH_REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
